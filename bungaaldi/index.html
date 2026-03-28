@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maaf</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        text-align: center;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+        color: black;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ccc;
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 24px;
+        animation: fall linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-10vh) rotate(0deg);
+        }
+        100% {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="text">Maaf bikin kamu bt</h1>
+<button onclick="startFlower()">Klik ya</button>
+
+<script>
+function startFlower() {
+    document.getElementById("text").innerText = "Aku minta maaf 🌸";
+
+    for (let i = 0; i < 50; i++) {
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+
+        // bunga hitam & putih
+        let flowers = ["❀","✿","✾","❁"];
+        flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.fontSize = (20 + Math.random() * 30) + "px";
+        flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+        // warna hitam putih
+        let colors = ["white", "#ccc", "#999"];
+        flower.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+        document.body.appendChild(flower);
+    }
+}
+</script>
+
+</body>
+</html>
